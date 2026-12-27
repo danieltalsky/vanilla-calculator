@@ -22,20 +22,27 @@ browser.
 ## Conventions
 
 - Match the surrounding indentation and style.
-- Target the Node version pinned in `.mise.toml` (currently 22).
+- Use `mise install` for the Node version pinned in `.mise.toml`. Run individual
+  scripts via `mise exec -- node <script>`. Use mise for other non-Python runtimes.
+- Python is unnecessary for the app and tests. If needed for a separate check,
+  use uv exclusively and run `uv run --project . python ...` from the root
+  in the project's `.venv`.
 - No external dependencies.
 
 ## Workflow
 
-- Use a pull-request-based workflow: create a feature branch, commit there, push,
-  and open a PR against `main` rather than committing directly to `main`.
-- Merge the PR once CI passes. CI runs `mise run test` via
-  `.github/workflows/test.yml`.
+- Use a feature branch for changes. Keep commits off `main`.
+- For GitHub delivery, commit on the feature branch, push it and open a PR
+  against `main`. Merge once CI passes. The workflow in
+  `.github/workflows/test.yml` runs `mise run test`.
 
 ## Running and testing
 
-- Run: open `index.html` directly in a browser (static; no server required).
-- Test: `mise run test` (runs lint + smoke + unit; defined in `.mise.toml`).
+- Open `index.html` directly in a browser. No server is required.
+- Run `mise run test` for lint, smoke and unit tests.
+- For UI changes, check all three modes in a browser. Change units and formula,
+  reload the resulting URL and confirm the inputs and results persist.
+  Check the default view and narrow screens as well.
 
 ## Key details
 
