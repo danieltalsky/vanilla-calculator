@@ -31,15 +31,14 @@ step, and no runtime dependencies — the app runs entirely in the browser.
    mise install
    ```
 
-3. Make sure mise is activated in your shell (`mise activate` / `mise use`),
-   so `node` resolves to the project's Node.
+3. Use `mise run test` or `mise exec -- node <script>` from the project root
+   to select the pinned Node version.
 
 ## Running locally
 
 The app is a single static file — just open `index.html` in a browser. Query
 strings work from `file://` too, so shareable links behave the same as in
-production. If you want a local HTTP server, any static server works (for
-example `python -m http.server 8000`).
+production. No local HTTP server is required.
 
 ## Testing
 
